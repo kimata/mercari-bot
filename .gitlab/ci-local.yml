@@ -11,6 +11,12 @@ test-smoke:
 
     before_script:
         - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+        # NOTE: CI ベースイメージ同梱の Chrome が古いと、メルカリのログイン時のリスク判定
+        # (accounts.mercari.com の challenge/start) が 403 を返し LINE ログインへ進めない。
+        # Dockerfile と同様に最新の安定版へ更新してから実行する。
+        - apt-get update -qq
+        - apt-get install -y -qq --only-upgrade google-chrome-stable
+        - google-chrome --version
         - uv sync --locked --no-editable
 
     script:

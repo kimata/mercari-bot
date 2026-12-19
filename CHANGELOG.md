@@ -52,6 +52,7 @@
 ### 🔧 CI
 
 - smoke / docker テストを `xvfb-run` 経由で実行するよう変更（Patchright の headful 起動に X ディスプレイが必要なため。移行以降 CI が失敗し `latest` イメージが更新されていなかった）
+- smoke テストの実行前に Chrome を最新の安定版へ更新するよう変更（CI ベースイメージ同梱の古い Chrome ではメルカリのログイン時リスク判定が 403 を返し、LINE ログインへ進めないため）
 - pyright 用 node を LTS に固定（nodejs.org のプレリリース版で nodeenv がバージョンのパースに失敗する問題への対処、py-project テンプレート適用）
 
 ## [0.1.1] - 2026-01-24
