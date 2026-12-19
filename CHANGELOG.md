@@ -27,6 +27,7 @@
 
 ### 🐛 Fixed
 
+- メルカリのヘッダー改修（2026-12-14 頃、「お知らせ」ボタンの `aria-label` 廃止）により、ログイン済みでもログイン待機がタイムアウトして値下げが止まる問題を修正（my-py-lib 14427a0 でナビゲーションメニューの描画を待つよう変更）
 - メルカリ側の商品ページ構造変更（2026-09-09、「商品の編集」リンクの `data-testid` が `checkout-link` から `checkout-button` に変更）により、すべてのアイテムで編集ページに遷移できず値下げが止まる問題を修正（編集ページへの `href` でリンクを特定するよう変更）
 - 化粧品カテゴリなどで編集ページに表示される「法令に基づく表示事項を登録しました」同意チェックボックスが未チェックのため送信できず、該当アイテムが毎回失敗していた問題を修正（送信前に自動でチェックを入れる）
 - 週1回程度の頻度で LINE 再認証が必要になる問題を修正（Chrome の Preferences 肥大化バグにより起動がタイムアウトし、プロファイル退避でセッションが消失していた。my-py-lib d9df888 で肥大化した Preferences のみを起動前に削除するよう変更）
@@ -47,6 +48,11 @@
 - schema/config.schema に data セクションの定義を追加
 - README / CLAUDE.md を実装に同期（存在しない `src/app.py` への言及を `mercari-bot` コマンドに修正、アーキテクチャ節を実構成に更新、CronJob 時刻を 7:00/18:00 に修正、black/flake8 を ruff に修正）
 - config.example.yaml の mail 設定例を現行の MailConfig 形式（smtp: host/port）に修正
+
+### 🔧 CI
+
+- smoke / docker テストを `xvfb-run` 経由で実行するよう変更（Patchright の headful 起動に X ディスプレイが必要なため。移行以降 CI が失敗し `latest` イメージが更新されていなかった）
+- pyright 用 node を LTS に固定（nodejs.org のプレリリース版で nodeenv がバージョンのパースに失敗する問題への対処、py-project テンプレート適用）
 
 ## [0.1.1] - 2026-01-24
 

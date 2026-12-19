@@ -23,7 +23,8 @@ test-smoke:
         - export LANGUAGE=ja_JP:ja
         - export LC_ALL=ja_JP.UTF-8
 
-        - uv run mercari-bot -D -R
+        # NOTE: Patchright は Chrome を headful 起動するため Xvfb が必須
+        - xvfb-run -a --server-args="-screen 0 1920x1080x24" uv run mercari-bot -D -R
         - sync
 
     cache:
@@ -61,7 +62,10 @@ test-docker:
             docker run --rm --user root -v $(pwd)/data:/opt/mercari-bot/data
             --entrypoint /bin/bash ${CI_REGISTRY_IMAGE}:${TAG}
             -c "chmod -R 777 /opt/mercari-bot/data"
-        - docker run --rm -v $(pwd)/data:/opt/mercari-bot/data ${CI_REGISTRY_IMAGE}:${TAG} mercari-bot -D -R
+        # NOTE: コマンドを上書きすると Dockerfile の CMD (xvfb-run) が外れるため明示的に包む
+        - >
+            docker run --rm -v $(pwd)/data:/opt/mercari-bot/data ${CI_REGISTRY_IMAGE}:${TAG}
+            xvfb-run -a --server-args="-screen 0 1920x1080x24" mercari-bot -D -R
         - sync
 
     cache:
