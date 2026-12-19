@@ -34,10 +34,12 @@ test-smoke:
         - sync
 
     cache:
+        # NOTE: ログイン後の処理で失敗してもログイン済みプロファイルを残す (when: always)。
+        # on_success だと、失敗のたびに LINE ログインと SMS 認証のやり直しが必要になる。
         - key: selenium-${CI_PROJECT_ID}
           paths:
               - data/chrome
-          when: on_success
+          when: always
 
     artifacts:
         when: always

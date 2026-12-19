@@ -11,7 +11,7 @@ requires-python = ">=3.11"
 
 dependencies = [
     "docopt-ng>=0.9.0",
-    "my-lib @ git+https://github.com/kimata/my-py-lib@38d3d084f89a71e4758542ea0befc73e0bcadead",
+    "my-lib @ git+https://github.com/kimata/my-py-lib@2bd265c2f68dbf75af07a86eae40b9542f604cc4",
     "patchright>=1.62.0",
     "pydub>=0.25.1",
     "speechrecognition>=3.14.5",
